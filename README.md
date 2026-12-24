@@ -1,4 +1,5 @@
-![Autonomous YouTube Studio](4eebf045-4ea1-46a6-9550-417694c4f958.jpg)
+<img width="2172" height="724" alt="4eebf045-4ea1-46a6-9550-417694c4f958" src="https://github.com/user-attachments/assets/6ef335b4-a4ad-4edb-8d8c-f04bf46a40f8" />
+
 **A production workflow for Between the Saves, a video game documentary project.**
 
 I’m building a system that helps me turn research into edited videos. The central challenge is matching what viewers see to what they hear. When the narrator explains how a game mechanic works, I want the footage to show that mechanic in action.
