@@ -4,6 +4,10 @@
 
 I’m building a system that helps me turn research into edited videos. The central challenge is matching what viewers see to what they hear. When the narrator explains how a game mechanic works, I want the footage to show that mechanic in action.
 
+![A simulated 15-pixel pan with 45 stationary steps out of 60 after rounding](demo/motion.svg)
+
+[Run the camera motion experiment](#camera-motion-experiment) · [Explore the workflow](#how-the-agents-work-together)
+
 ## Production examples
 
 | Project | Output | What I tested |
@@ -27,9 +31,21 @@ flowchart TD
 
 I use OpenBot to coordinate specialized agents, Cartesia for narration and FFmpeg for video processing. I also use a local Model Context Protocol (MCP) connection to review production reports. I make the final editorial decisions.
 
-## Engineering example — camera motion
+## Camera motion experiment
 
-I spotted jitter during slow camera moves in the documentary, including a shot around 00:24. My next test is to render the same short shots with different position rounding and scaling settings while keeping narration, timing and frame rate fixed. Comparing the frames side by side should help isolate the cause before I render the full documentary again.
+I noticed jitter during a slow camera move around 00:24 in the documentary. Could rounding camera coordinates too early explain it?
+
+The [standalone Python demo](demo/motion.py) models a 15-pixel pan over two seconds at 30 fps. It samples both endpoints, giving 61 positions and 60 transitions. The ideal camera advances 0.25 pixels per step. Rounding each position to the nearest pixel leaves **45 stationary steps and 15 one-pixel jumps**.
+
+To regenerate the chart from the repository root with Python 3.9 or later, run the following command. No external packages are required.
+
+```sh
+python demo/motion.py
+```
+
+Open [the generated chart](demo/motion.svg). For a control, run `python demo/motion.py --distance 60` and reopen the chart. At one pixel per step, both tracks coincide. Run the default command again to restore the original chart.
+
+This simulation illustrates one possible cause. It does not measure the documentary footage. The next step is to compare two renders of the same shot with different coordinate precision while keeping frame rate, timing and scaling fixed.
 
 ## What I plan to test with Grok
 
